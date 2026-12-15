@@ -1,0 +1,6 @@
+[[user]]
+id = 1
+username = "admin"
+password = "$argon2id$v=19$m=19456,t=2,p=1$cmFuZG9tc2FsdA$yUmS6Ss3/Z/DBoXDts+nL4fvrDD52qQIAjNj5UcTyKs" #password1
+roles = ["admin", "editor", "viewer"]
+enabled = true

@@ -1,0 +1,26 @@
+[log]
+path="logs"
+level="info"
+
+# Queste sono le path del progetto che vengono create automaticamente quando si avvia il server.
+# Se si vuole cambiare la struttura del progetto, è possibile modificare queste path.
+[default_project]
+path = [
+    "config",
+    "topics",
+    "topics/sub",
+    "entities",
+    "mapping",
+    "assets",
+    "logs",
+    "runtime",
+    "runtime/snapshot"
+]
+
+[base_files]
+base_project_folder = "project"
+broker_config_file_path="config"
+broker_config_file_name="broker.toml"
+project_config_file_path="config"
+project_config_file_name="config.toml"
+user_config_path = "project/config/users.toml"

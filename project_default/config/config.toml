@@ -1,0 +1,11 @@
+name = "home_sweet_home_project" # Name of the project
+subscription = "topics/sub"
+publication = "topics/pub"
+topic_logs = "topics/logs"
+entities = "entities"
+api_key = "MySuperSecretAPIKey122345" # API key for authentication
+db_kv_folder = "./project/runtime/db/"
+user_auth_path = ""
+mapping_path = "project/mapping"
+cypher_algoritmus = "Argon2id"
+log_path = "project/logs"

@@ -1,0 +1,45 @@
+domain_name = "Server values"
+
+[[entity]]
+    id = 1005
+    name = "Amelia"
+    widget = ""
+    [[entity.sub_topic]]
+        name = "Heartbeat"
+        topic = "amelia/heartbeat"
+        value = ""
+        unit = ""
+    store = "true"
+
+    [[entity.pub_topic]]
+        name = ""
+        topic = ""
+        value = ""
+        unit = ""
+    store = "false"
+
+
+[[entity]]
+    id = 1006
+    name = "Server ❤ beat"
+    widget = ""
+    [[entity.sub_topic]]
+        name = "☺ Broker"
+        topic = "broker/status"
+        value = ""
+        unit = ""
+    store = "false"
+
+    [[entity.sub_topic]]
+        name = "Amelia"
+        topic = "amelia/heartbeat"
+        value = ""
+        unit = ""
+    store = "false"
+
+    [[entity.pub_topic]]
+        name = ""
+        topic = ""
+        value = ""
+        unit = ""
+    store = "false"

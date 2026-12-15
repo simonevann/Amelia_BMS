@@ -1,0 +1,3 @@
+client_name = "Amelia_dev" # Client name for the MQTT broker connection
+address = "localhost" # Address of the MQTT broker
+port = 1883 # Port of the MQTT broker

@@ -1,0 +1,78 @@
+domain_name = "Amelia Home Automation 1"
+
+[[entity]]
+    id = 1
+    name = "Camera matrimoniale"
+    widget = ""
+    [[entity.sub_topic]]
+        name = "Temp"
+        topic = "casa/room/ambiente/camera_matrimoniale"
+        unit = "°C"
+        value = ""
+    store = "false"
+
+        [[entity.sub_topic.topic_alarm]]
+            level = 3
+            operator = ">"
+            value = "26"
+            msg = "Attenzione! Temperatura troppo alta in camera matrimoniale!"
+        store = "false"
+
+[[entity]]
+    id = 2
+    name = "Soggiorno"
+    widget = ""
+    [[entity.sub_topic]]
+        name = "Temp"
+        topic = "casa/room/ambiente/soggiorno"
+        unit = "°C"
+        value = ""
+    store = "false"
+
+[[entity]]
+    id = 3
+    name = "Ufficio"
+    widget = ""
+    [[entity.sub_topic]]
+        name = "Temp"
+        topic = "casa/room/ambiente/ufficio"
+        value = ""
+        unit = "°C"
+    store = "false"
+
+    [[entity.sub_topic]]
+        name = "Temp ambiante"
+        topic = "casa/room/ambiente"
+        value = ""
+        unit = "°C"
+    store = "false"
+
+    [[entity.pub_topic]]
+        name = ""
+        topic = ""
+        unit = ""
+        value = ""
+    store = "false"
+
+[[entity]]
+    id = 4
+    name = "Camera Gabri"
+    widget = ""
+    [[entity.sub_topic]]
+        name = "Temp"
+        topic = "casa/room/ambiente/camera_gabriele"
+        value = ""
+        unit = "°C"
+    store = "false"
+
+    [[entity.pub_topic]]
+        name = ""
+        topic = ""
+        unit = ""
+        value = ""
+    store = "false"
+
+
+
+
+

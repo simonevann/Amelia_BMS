@@ -1,0 +1,15 @@
+name = "Casa"
+display_type = "default"
+background_file = "house.svg"
+
+[[entities]]
+entity_id = "109"
+widget = "switch"
+position = { x = 120, y = 50 }
+
+[[entities]]
+entity_id = "110"
+widget = "switch"
+position = { x = 120, y = 150 }
+
+

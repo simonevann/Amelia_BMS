@@ -1,0 +1,18 @@
+name = "Luci"
+display_type = "default"
+background_file = "house.svg"
+
+[[entities]]
+entity_id = "106"
+widget = "hue-lamp"
+position = { x = 210, y = 10 }
+
+[[entities]]
+entity_id = "107"
+widget = "hue-lamp"
+position = { x = 210, y = 130 }
+
+[[entities]]
+entity_id = "108"
+widget = "hue-lamp"
+position = { x = 210, y = 250 }
