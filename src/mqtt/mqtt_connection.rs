@@ -88,6 +88,9 @@ impl MqttConnection{
                             Ok(Event::Incoming(Incoming::Publish(publish))) => {
                                 let topic = publish.topic;
                                 let message = String::from_utf8_lossy(&publish.payload).into_owned();
+
+                                // TODO Validazione messaggio MQTT
+
                                 Util::log("DEBUG".to_string(), format!("MQTT message received: {}", topic));
                                 // Salva il messaggio nella cache Moka
                                 Self::store_in_cache( topic.clone(), message.clone(), db_keyspace.clone());
