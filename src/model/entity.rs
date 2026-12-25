@@ -15,6 +15,7 @@ pub struct Entity{
 pub struct SubTopic{
     pub name: String,
     pub topic: String,
+    pub mapping_field: Option<String>, // Mapping del valore da usare del JSON
     pub unit: String,
     pub value: String,
     pub store: String,

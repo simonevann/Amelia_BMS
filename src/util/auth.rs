@@ -9,11 +9,11 @@ pub(crate) struct Auth{
 impl Auth {
     pub fn login(username: &str, password: &str, users: Users) -> Result<bool, String> {
         // get the list of users from the toml file
-        let password = Util::hash_password(password);
+        //let password = Util::hash_password(password);
         Util::log("INFO".to_string(), format!("Password hashed: {}", password));
         // check if the username exists
         if let Some(user) = users.user.iter().find(|u| u.username == username) && user.enabled{
-            let is_password_valid = Util::is_password_valid(password.clone(), user.password.clone());
+            let is_password_valid = Util::is_password_valid(password.parse().unwrap(), user.password.clone());
             // check if the password matches
             match is_password_valid {
                 Ok(valid) => {
