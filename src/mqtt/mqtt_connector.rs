@@ -9,6 +9,7 @@ use crate::model::mqtt_broker::MqttBroker;
 use crate::model::mqtt_client::MqttClient;
 use crate::model::server::{BaseFiles, Server};
 use crate::model::topic_raw::TopicRaw;
+use crate::util::Util;
 use crate::validate::validate_csv::CsvValidator;
 
 #[derive(Clone,Debug)]
@@ -88,8 +89,7 @@ impl Connector {
 
             //Valido il file csv
             if CsvValidator::validate(path.clone()) == false {
-                println!("Invalid topic file: {}", path.display());
-                log::error!("Invalid topic file: {}", path.display());
+                Util::log("ERROR".to_string(), format!("Invalid topic file: {}", path.display()));
                 continue;
             }
 

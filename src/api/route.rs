@@ -17,6 +17,7 @@ use rocket_ws::{Message, WebSocket};
 use rusqlite::fallible_iterator::FallibleIterator;
 use rusqlite::Name;
 use serde::Deserialize;
+use serde_json::Value;
 use crate::api::controller::telemery_controller::*;
 use crate::dto::mqtt_msg::MqttMsg;
 use crate::model::project::{DomainEntities, Project};
@@ -194,14 +195,32 @@ fn api_get_entity(id: &str, project: &State<SharedProject>, _apikey: ApiKey,db_k
 
 fn populate_subtopic_values(entity: &mut Entity, db_keyspace: &State<Keyspace>) {
     if let Some(sub_topics) = &mut entity.sub_topic {
+
         let db_keyspace = db_keyspace.inner();
+
         for sub_topic in sub_topics.iter_mut() {
+
             let value = Cache::get_kv(&sub_topic.topic, db_keyspace.clone()).unwrap();
             sub_topic.value = value.iter().map(|b| String::from_utf8_lossy(b).to_string()).collect();
+
+            // If the sub_topic has a mapping_field, we can apply some transformation to the value here
+            sub_topic.value = apply_mapping(&sub_topic.value, sub_topic.mapping_field.as_deref().unwrap_or(""));
         }
+
     }
 }
 
+fn apply_mapping(value: &str, path_pointer: &str) -> String {
+    // Parse the JSON string and navigate to the specified path pointer
+    serde_json::from_str::<Value>(value)
+        .ok()
+        .and_then(|json| json.pointer(path_pointer).cloned())
+        .map(|v| match v {
+            Value::String(s) => s,
+            other => other.to_string(),
+        })
+        .unwrap_or_else(|| value.to_owned())
+}
 
 #[get("/topics/topic/<path..>")]
 fn api_get_topic(path: PathBuf, _apikey: ApiKey, db_keyspace: &State<Keyspace>) -> Json<Vec<String>> {
